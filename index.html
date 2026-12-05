@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Seating Plan & Performa Generator | RSSB, RPSC, Board Exams</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Inter & Noto Sans Devanagari (Hindi) with display=swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS & Print Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-blue-600 selection:text-white">
+
+  <!-- Main App Header (Hidden in Print) -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black shadow-md shadow-blue-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="font-black text-slate-900 tracking-tight text-base sm:text-lg block leading-tight">Exam Seating Plan</span>
+          <span class="text-[11px] font-semibold text-slate-500 hidden sm:block">Performa 10[1] & Notice Board Generator</span>
+        </div>
+      </div>
+
+      <!-- Quick Navigation & Host Guide -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="#guide-modal" onclick="document.getElementById('guide-modal').classList.remove('hidden')" 
+          class="text-xs font-semibold px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span class="hidden sm:inline">How to Host Online Free</span>
+          <span class="sm:hidden">Hosting</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Application Body Container -->
+  <main class="flex-1" id="app-container">
+    <!-- Rendered dynamically by app.js -->
+    <div class="py-20 text-center text-slate-400">Loading Exam Seating System...</div>
+  </main>
+
+  <!-- Modals Container -->
+  <div id="modal-container"></div>
+
+  <!-- Free Online Hosting Guide Modal -->
+  <div id="guide-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl p-6 sm:p-8 w-full max-w-2xl shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-4 mb-4">
+        <div class="flex items-center gap-3">
+          <span class="p-2 bg-emerald-100 text-emerald-700 rounded-xl">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </span>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">How to Host This Website Online for Free</h3>
+            <p class="text-xs text-slate-500">Takes less than 1 minute, no coding or payment required</p>
+          </div>
+        </div>
+        <button onclick="document.getElementById('guide-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 text-2xl font-bold">&times;</button>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm text-slate-700">
+        <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl">
+          <strong class="text-blue-900 font-bold block mb-1">Option 1: Netlify Drop (Easiest - 30 seconds)</strong>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-600">
+            <li>Visit <a href="https://app.netlify.com/drop" target="_blank" class="text-blue-600 font-bold underline">app.netlify.com/drop</a> in your browser.</li>
+            <li>Drag and drop this entire <code class="bg-white px-1.5 py-0.5 rounded border font-mono">exam-sitting-plan</code> folder into the drop zone.</li>
+            <li>Done! Your website is live immediately with a free public link (e.g. <code class="bg-white px-1.5 py-0.5 rounded border font-mono">https://exam-plan.netlify.app</code>) that anyone can visit!</li>
+          </ol>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+          <strong class="text-slate-900 font-bold block mb-1">Option 2: GitHub Pages (Permanent & Free)</strong>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-600">
+            <li>Create a new repository on <a href="https://github.com" target="_blank" class="text-blue-600 underline">GitHub</a>.</li>
+            <li>Upload the files from this folder.</li>
+            <li>Go to <strong>Settings &rarr; Pages</strong>, set branch to <strong>main</strong>, and click Save.</li>
+            <li>Your site will be online at <code class="bg-white px-1.5 py-0.5 rounded border font-mono">https://username.github.io/repo-name</code>.</li>
+          </ol>
+        </div>
+
+        <div class="bg-purple-50 border border-purple-200 p-4 rounded-xl">
+          <strong class="text-purple-900 font-bold block mb-1">Option 3: Vercel</strong>
+          <p class="text-slate-600">Import the repository to <a href="https://vercel.com" target="_blank" class="text-purple-600 underline">Vercel</a> or deploy via Vercel CLI in 1 click.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 border-t pt-4 flex justify-end">
+        <button onclick="document.getElementById('guide-modal').classList.add('hidden')" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition">
+          Got It!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer (Hidden in Print) -->
+  <footer class="no-print py-6 border-t border-slate-200 bg-white text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>Exam Seating Plan & Performa 10[1] Automation System &bull; Supports RPSC, RSSB, & Custom Boards</div>
+      <div class="font-medium text-slate-600">Data persists safely in your browser storage</div>
+    </div>
+  </footer>
+
+  <!-- Application Scripts -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
