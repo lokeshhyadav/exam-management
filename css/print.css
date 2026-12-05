@@ -1,0 +1,122 @@
+/* Print Stylesheet for Exam Seating Plan & Performa */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm 8mm 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt;
+  }
+
+  /* Hide all interactive UI, navbars, sidebars, customizers, and buttons */
+  header,
+  nav,
+  aside,
+  button,
+  .no-print,
+  .customizer-panel,
+  .section-controls,
+  .search-container,
+  .action-buttons {
+    display: none !important;
+  }
+
+  /* Expand canvas to full sheet width */
+  .preview-canvas {
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: auto !important;
+  }
+
+  .performa-box {
+    border: 2px solid #000000 !important;
+    padding: 10px !important;
+    margin-bottom: 20px !important;
+    page-break-inside: avoid !important;
+    page-break-after: auto;
+  }
+
+  /* For 2 performas per page, force page break every 2 performas */
+  .two-per-page:nth-child(2n) {
+    page-break-after: always !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* For 1 performa per page */
+  .one-per-page {
+    page-break-after: always !important;
+    margin-bottom: 0 !important;
+    min-height: 95vh;
+  }
+
+  .notice-table,
+  .performa-table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+
+  .notice-table th,
+  .notice-table td,
+  .performa-table th,
+  .performa-table td {
+    border: 1.5px solid #000000 !important;
+    color: #000000 !important;
+  }
+
+  .notice-table th {
+    background-color: #f1f5f9 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Desk Slips print formatting */
+  .desk-slips-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 6px !important;
+    page-break-inside: avoid;
+  }
+
+  .desk-slip {
+    border: 1.5px dashed #000 !important;
+    page-break-inside: avoid !important;
+  }
+
+  .page-break-always {
+    page-break-before: always !important;
+  }
+
+  /* DL Certificate print styles */
+  .dl-page {
+    padding: 8mm 10mm !important;
+    page-break-inside: avoid;
+  }
+
+  .dl-certificate {
+    border: 2px solid #000 !important;
+    page-break-inside: avoid;
+    color: #000 !important;
+    font-size: 12pt !important;
+  }
+
+  .dl-cut-line {
+    color: #555 !important;
+    border-top: 1px dashed #999 !important;
+  }
+
+  .dl-cert-title {
+    font-size: 15pt !important;
+    font-weight: 900 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
